@@ -484,3 +484,61 @@ body.cv-page .pdf-viewer embed {
     padding: var(--line-height) 1ch 0;
   }
 }
+
+.game-screen,
+.game-controls,
+.game-help {
+  width: calc(round(down, 100%, 1ch));
+}
+
+.game-screen {
+  border: var(--border-thickness) solid var(--text-color);
+  background: var(--background-color);
+}
+
+.game-screen canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 0;
+}
+
+.game-controls {
+  display: flex;
+  gap: 1ch;
+}
+
+.game-controls > * {
+  margin-top: 0;
+}
+
+.game-controls button {
+  flex: 1;
+  appearance: none;
+  font: inherit;
+  font-weight: var(--font-weight-medium);
+  color: var(--text-color);
+  background: transparent;
+  border: var(--border-thickness) solid var(--text-color);
+  border-radius: 0;
+  padding: calc(var(--line-height) / 2) 0;
+  line-height: var(--line-height);
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+}
+
+.game-controls button:last-child {
+  flex: 1.4;
+}
+
+.game-controls button.is-down,
+.game-controls button:active {
+  background: var(--text-color);
+  color: var(--background-color);
+}
+
+.game-help {
+  color: var(--text-color-alt);
+  font-size: 0.875rem;
+}

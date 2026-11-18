@@ -38,6 +38,7 @@
       <li><a id="F6" href="https://twitter.com/TtheBC01">X</a></li>
       <li><a id="F7" href="/writings/">Writings</a></li>
       <li><a id="F8" href="/load-bearing-links/">Load Bearing Links</a></li>
+      <li><a id="F9" href="/asteroids/">Asteroids</a></li>
     </ul>
   </nav>
 
@@ -51,7 +52,8 @@
       <span class="fn">F5</span> LinkedIn ·
       <span class="fn">F6</span> X ·
       <span class="fn">F7</span> Writings ·
-      <span class="fn">F8</span> Links
+      <span class="fn">F8</span> Links ·
+      <span class="fn">F9</span> Asteroids
     </p>
   </footer>
   <script>
@@ -68,7 +70,7 @@
 
       document.addEventListener('keydown', function (e) {
         if (!mq.matches) return;
-        if (e.keyCode >= 112 && e.keyCode <= 119) {
+        if (e.keyCode >= 112 && e.keyCode <= 120) {
           var link = document.getElementById('F' + (e.keyCode - 111));
           if (link && link.href) window.location = link.href;
         }

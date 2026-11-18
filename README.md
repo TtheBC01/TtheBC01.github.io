@@ -8,7 +8,7 @@ The layout follows the [Monospace Web](https://owickstrom.github.io/the-monospac
 
 - **Font:** JetBrains Mono (CDN)
 - **Colors:** `#00ff33` on `#000`, muted accents at `#046e27`
-- **Stack:** Hand-written HTML and a single shared [`style.css`](style.css) — no build step, no JavaScript
+- **Stack:** Hand-written HTML and a single shared [`style.css`](style.css) — no build step. Plain scripts on the home page and the Asteroids page.
 
 Original site concept borrowed from [John Graham-Cumming](https://www.jgc.org).
 
@@ -20,6 +20,7 @@ Original site concept borrowed from [John Graham-Cumming](https://www.jgc.org).
 | [`/writings/`](writings/index.html) | Essays and technical writing |
 | [`/load-bearing-links/`](load-bearing-links/index.html) | Curated links to interesting old content on the internet |
 | [`/CV/`](CV/index.html) | CV viewer (embeds [`CV/CV.pdf`](CV/CV.pdf)) |
+| [`/asteroids/`](asteroids/index.html) | Asteroids, drawn in the terminal palette |
 
 ## Local preview
 
