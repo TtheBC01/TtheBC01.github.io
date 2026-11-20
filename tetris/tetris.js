@@ -2,6 +2,7 @@
   var canvas = document.getElementById('screen');
   var ctx = canvas.getContext('2d');
   var controls = document.querySelector('.game-controls');
+  var help = document.querySelector('.game-help');
   var GREEN = '#00ff33';
   var DIM = '#046e27';
   var COLS = 10;
@@ -38,6 +39,7 @@
   var audioCtx = null;
   var last = 0;
   var sizedWidth = 0;
+  var sizedHeight = 0;
 
   function cloneCells(cells) {
     var i, out = [];
@@ -69,10 +71,25 @@
     }
   }
 
+  function pageTop(el) {
+    var y = 0;
+    while (el) {
+      y += el.offsetTop;
+      el = el.offsetParent;
+    }
+    return y;
+  }
+
+  function fittedHeight(w) {
+    var below = (controls ? controls.offsetHeight : 0) + (help ? help.offsetHeight : 0) + 48;
+    var avail = window.innerHeight - pageTop(canvas) - below;
+    return Math.round(Math.min(w * 1.25, Math.max(240, avail)));
+  }
+
   function view() {
     var w = canvas.clientWidth || 640;
     var h = parseFloat(canvas.style.height);
-    if (!h) h = Math.round(w * 1.25);
+    if (!h) h = fittedHeight(w);
     return { w: w, h: h };
   }
 
@@ -81,12 +98,13 @@
     var w = canvas.clientWidth;
     var h;
     if (!w) return;
-    h = Math.round(w * 1.25);
+    h = fittedHeight(w);
     canvas.style.height = h + 'px';
     canvas.width = Math.round(w * dpr);
     canvas.height = Math.round(h * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     sizedWidth = w;
+    sizedHeight = h;
   }
 
   function emptyRow() {
@@ -496,7 +514,7 @@
   function frame(now) {
     var dt = last ? Math.min(0.033, (now - last) / 1000) : 0.016;
     last = now;
-    if (canvas.clientWidth && canvas.clientWidth !== sizedWidth) resize();
+    if (canvas.clientWidth && (canvas.clientWidth !== sizedWidth || fittedHeight(canvas.clientWidth) !== sizedHeight)) resize();
     update(dt);
     draw();
     requestAnimationFrame(frame);
