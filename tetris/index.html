@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <meta name="author" content="Todd Chapman">
+  <meta name="description" content="Tetris, in the terminal.">
+  <title>Tetris — Todd Chapman, PhD</title>
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="shortcut icon" href="/matrixpunk.jpg">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="header-brand">
+      <h1 class="title"><a href="/">toddchapman.io</a></h1>
+      <span class="subtitle">Tetris</span>
+    </div>
+    <div class="header-cell header-label">Version</div>
+    <div class="header-cell header-value">1.0.0</div>
+    <div class="header-cell header-label">Updated</div>
+    <div class="header-cell header-value"><time>2026-11-19</time></div>
+    <div class="header-cell header-label">Author</div>
+    <div class="header-cell header-value">Todd Chapman</div>
+    <div class="header-cell header-label">License</div>
+    <div class="header-cell header-value">MIT</div>
+  </header>
+
+  <nav>
+    <ul>
+      <li><a href="/">← Home</a></li>
+    </ul>
+  </nav>
+
+  <div class="game-screen">
+    <canvas id="screen" width="640" height="800">Tetris</canvas>
+  </div>
+
+  <div class="game-controls" role="group" aria-label="Controls">
+    <button type="button" data-key="ArrowLeft" aria-label="Move left">&lt;-</button>
+    <button type="button" data-key="ArrowUp" aria-label="Rotate">rot</button>
+    <button type="button" data-key="ArrowDown" aria-label="Soft drop">v</button>
+    <button type="button" data-key="ArrowRight" aria-label="Move right">-&gt;</button>
+    <button type="button" data-key="Space" aria-label="Hard drop">drop</button>
+  </div>
+  <p class="game-help">&lt;- -&gt; move · rot turns · v soft drop · drop hard drops</p>
+
+  <footer>
+    <p>Copyright (C) Todd Chapman · <a href="https://github.com/TtheBC01/TtheBC01.github.io">Source</a></p>
+  </footer>
+  <script src="tetris.js"></script>
+</body>
+</html>
