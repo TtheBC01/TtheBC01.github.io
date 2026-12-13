@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <meta name="author" content="Todd Chapman">
+  <meta name="description" content="Snake, in the terminal.">
+  <title>Snake — Todd Chapman, PhD</title>
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="shortcut icon" href="/matrixpunk.jpg">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="header-brand">
+      <h1 class="title"><a href="/">toddchapman.io</a></h1>
+      <span class="subtitle">Snake</span>
+    </div>
+    <div class="header-cell header-label">Version</div>
+    <div class="header-cell header-value">1.0.0</div>
+    <div class="header-cell header-label">Updated</div>
+    <div class="header-cell header-value"><time>2026-12-12</time></div>
+    <div class="header-cell header-label">Author</div>
+    <div class="header-cell header-value">Todd Chapman</div>
+    <div class="header-cell header-label">License</div>
+    <div class="header-cell header-value">MIT</div>
+  </header>
+
+  <nav>
+    <ul>
+      <li><a href="/arcade/">← Arcade</a></li>
+    </ul>
+  </nav>
+
+  <div class="game-screen">
+    <canvas id="screen" width="640" height="640">Snake</canvas>
+  </div>
+
+  <div class="game-controls" role="group" aria-label="Controls">
+    <button type="button" data-key="ArrowLeft" aria-label="Left">&lt;-</button>
+    <button type="button" data-key="ArrowUp" aria-label="Up">^</button>
+    <button type="button" data-key="ArrowDown" aria-label="Down">v</button>
+    <button type="button" data-key="ArrowRight" aria-label="Right">-&gt;</button>
+  </div>
+  <p class="game-help">&lt;- -&gt; ^ v move</p>
+
+  <footer>
+    <p>Copyright (C) Todd Chapman · <a href="https://github.com/TtheBC01/TtheBC01.github.io">Source</a></p>
+  </footer>
+  <script src="snake.js"></script>
+</body>
+</html>
